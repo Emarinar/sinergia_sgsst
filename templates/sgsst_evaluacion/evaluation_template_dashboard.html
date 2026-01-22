@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="card shadow-lg" style="background:#0F1A24; border-radius:18px;">
+        <div class="card-body text-white">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <!-- LOGO + TÍTULO -->
+                <div class="d-flex align-items-center mb-2 mb-md-0">
+                    <img src="{% static 'img/sinergia_logo.png' %}"
+                         alt="Sinergia Consultoría SGI"
+                         style="height: 52px; margin-right: 14px; border-radius: 8px; background:#ffffff; padding:4px;">
+
+                    <div>
+                        <h3 class="fw-bold mb-1">
+                            📋 Plantilla Evaluación Inicial SG-SST
+                        </h3>
+                        <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                            Basado en estándares mínimos – Resolución 0312 actualizada
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BOTÓN EXPORTAR PDF -->
+                <a href="{% url 'sgsst_evaluacion:evaluation_template_pdf' %}"
+                   target="_blank"
+                   class="btn btn-success d-inline-flex align-items-center px-3 py-2 shadow-sm">
+                    <svg class="me-2" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M12 3v12m0 0l-4-4m4 4l4-4M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/>
+                    </svg>
+                    Exportar plantilla en PDF
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESUMEN SUPERIOR -->
+    <div class="row mt-4">
+        <!-- Resumen de la plantilla -->
+        <div class="col-md-8 mb-3 mb-md-0">
+            <div class="card shadow" style="background:#14232F; border-radius:18px;">
+                <div class="card-body text-white">
+                    <h5 class="fw-bold mb-2">📘 Resumen de plantilla</h5>
+                    <p class="mb-1">
+                        Esta tabla muestra los <strong>{{ total_items }}</strong> ítems base de la Evaluación Inicial SG-SST,
+                        cargados desde <code>estandares_minimos.xlsx</code>.
+                    </p>
+                    <p class="mb-0">
+                        Más adelante, cada empresa podrá usar esta plantilla para su autoevaluación, calificación
+                        y generación automática del plan de acción.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matriz base administrable -->
+        <div class="col-md-4">
+            <div class="card shadow" style="background:#14232F; border-radius:18px;">
+                <div class="card-body text-white">
+                    <h5 class="fw-bold mb-2">📊 Matriz Base SG-SST</h5>
+                    <p class="mb-2">100% administrable desde Excel:</p>
+                    <ul class="mb-2">
+                        <li>Actualizar pesos por ítem</li>
+                        <li>Añadir nuevos numerales</li>
+                        <li>Modificar soporte normativo</li>
+                    </ul>
+                    <span class="badge bg-info text-dark">
+                        Versión piloto – Backend conectado ✔
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA PRINCIPAL -->
+    <div class="card shadow-lg mt-4" style="border-radius:18px; background:#0F1A24;">
+        <div class="card-body text-white">
+
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                <h4 class="fw-bold mb-2 mb-md-0">
+                    Ítems de la plantilla
+                    <span class="badge bg-info text-dark ms-2">{{ total_items }} registros</span>
+                </h4>
+
+                <small class="text-muted">
+                    Estos ítems son la base para todas las empresas que se evalúen en Sinergia.
+                </small>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">Ciclo</th>
+                            <th style="width: 18%;">Componente</th>
+                            <th style="width: 10%;">Numeral</th>
+                            <th style="width: 35%;">Requisito</th>
+                            <th style="width: 15%;">Soporte normativo</th>
+                            <th style="width: 10%;">Peso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td class="text-uppercase fw-bold">{{ item.domain }}</td>
+                            <td>{{ item.component }}</td>
+                            <td class="fw-bold">{{ item.numeral }}</td>
+                            <td>{{ item.requirement }}</td>
+                            <td>{{ item.legal_basis }}</td>
+                            <td>
+                                <span class="badge bg-success">
+                                    {{ item.weight|floatformat:-2 }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No hay ítems cargados en la plantilla.
+                                <br>
+                                Verifica el archivo <code>estandares_minimos.xlsx</code> en la raíz del proyecto.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+# Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Django
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+staticfiles/
+media/
+*.log
+
+# Secret files
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node (si tienes frontend)
+node_modules/
+dist/
+build/
+*.map

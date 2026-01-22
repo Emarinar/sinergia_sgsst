@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white py-8 px-4">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <div>
+    <h1 class="text-2xl md:text-3xl font-semibold text-emerald-300">
+      Dashboard Evaluación Inicial SG-SST
+    </h1>
+    <p class="text-sm text-emerald-100/80 mt-1">
+      Empresa: <span class="font-semibold">{{ evaluation.company.name }}</span>
+    </p>
+  </div>
+
+  <div class="flex flex-wrap gap-2 justify-end">
+    <a href="{% url 'sgsst_evaluacion:evaluation_detail' evaluation.id %}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-emerald-500/50 text-emerald-200 text-xs shadow">
+      ← Volver a la matriz
+    </a>
+
+    <!-- Informe completo PDF -->
+    <a href="{% url 'sgsst_evaluacion:export_evaluation_pdf' evaluation.id %}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 text-xs font-semibold shadow-[0_0_20px_rgba(16,185,129,0.7)] transition"
+       target="_blank">
+      📄 Informe completo PDF
+    </a>
+
+    <!-- Plan de acción PDF -->
+    <a href="{% url 'sgsst_evaluacion:export_action_plan_pdf' evaluation.id %}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-slate-900 text-xs font-semibold shadow-[0_0_20px_rgba(5,150,105,0.7)] transition"
+       target="_blank">
+      ✅ Plan de acción PDF
+    </a>
+  </div>
+</div>
+
+    <div>
+      <a href="{% url 'sgsst_evaluacion:evaluation_detail' evaluation.id %}"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-emerald-500/50 text-emerald-200 text-xs shadow">
+        ← Volver a la matriz
+      </a>
+    </div>
+
+    <div class="flex justify-between items-center gap-3">
+        <p class="text-sm text-slate-300">
+            Esta tabla muestra los ítems base de la Evaluación Inicial SG-SST...
+        </p>
+
+        <a href="{% url 'sgsst_evaluacion:evaluation_template_pdf' %}"
+            class="inline-flex items-center gap-2 rounded-full px-4 py-2
+              text-xs font-semibold bg-emerald-500 hover:bg-emerald-400
+              text-slate-950 shadow-lg shadow-emerald-500/40">
+            <span>Exportar plantilla a PDF</span>
+        </a>
+    </div>
+
+    <!-- Tarjeta global -->
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="md:col-span-1 rounded-3xl border border-emerald-500/40 bg-slate-900/80 p-6 shadow-[0_0_40px_rgba(16,185,129,0.35)]">
+        <p class="text-xs text-emerald-200/70 mb-1">Cumplimiento global</p>
+        <p class="text-4xl font-bold text-emerald-300">{{ global_pct }}%</p>
+        <span class="inline-flex mt-3 px-3 py-1 rounded-full text-[11px]
+          {% if global_class == 'badge-high' %}bg-emerald-500/30 text-emerald-100
+          {% elif global_class == 'badge-medium' %}bg-yellow-500/20 text-yellow-100
+          {% else %}bg-red-500/20 text-red-100{% endif %}">
+          Nivel {{ global_status }}
+        </span>
+        <p class="text-[11px] text-slate-300 mt-3">
+          Este indicador corresponde al resultado ponderado de todos los estándares mínimos evaluados
+          para la empresa en el marco del SG-SST.
+        </p>
+      </div>
+
+      <!-- Podrías luego agregar aquí gráficos (chart.js, etc.) -->
+
+      <div class="md:col-span-2 rounded-3xl border border-emerald-500/30 bg-slate-900/80 p-4">
+        <h2 class="text-sm font-semibold text-emerald-200 mb-2">
+          Resumen por ciclo PHVA
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          {% for d in domain_summary %}
+          <div class="rounded-2xl border border-emerald-500/30 bg-slate-950/70 px-3 py-3">
+            <p class="text-xs text-emerald-200/80 font-semibold mb-1">
+              {{ d.domain }}
+            </p>
+            <div class="flex items-center justify-between text-[11px] text-slate-200 mb-1">
+              <span>Puntaje: {{ d.score }} / {{ d.weight }}</span>
+              <span>{{ d.percentage }}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400" style="width: {{ d.percentage }}%;"></div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

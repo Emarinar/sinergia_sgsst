@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ingresar – Sinergia SG-SST{% endblock %}
+
+{% block content %}
+<div class="min-h-[60vh] flex items-center justify-center">
+  <div class="w-full max-w-md bg-card shadow-lg rounded-2xl p-6">
+    <div class="flex flex-col items-center mb-4">
+      <img src="{% static 'img/sinergia_logo.png' %}" class="h-12 mb-2" alt="Sinergia">
+      <h1 class="text-lg font-semibold text-dark text-center">
+        Plataforma SG-SST – Sinergia Consultoría SGI
+      </h1>
+      <p class="text-xs text-gray-500 text-center mt-1">
+        Inicia sesión para gestionar el Sistema de Gestión de Seguridad y Salud en el Trabajo.
+      </p>
+    </div>
+
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="text-red-600 text-sm">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div>
+        <label class="block text-sm font-medium mb-1" for="{{ form.username.id_for_label }}">Usuario</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="text-red-600 text-xs mt-1">{{ form.username.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1" for="{{ form.password.id_for_label }}">Contraseña</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+          <div class="text-red-600 text-xs mt-1">{{ form.password.errors }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="w-full bg-primary hover:bg-primaryLight text-white font-semibold py-2 rounded-lg text-sm">
+        Ingresar
+      </button>
+
+      <div class="text-right text-xs mt-2">
+        <a href="{% url 'accounts:password_reset' %}" class="text-primary hover:text-primaryLight">
+          ¿Olvidaste tu contraseña?
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

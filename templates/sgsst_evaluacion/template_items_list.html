@@ -1,0 +1,179 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plantilla Evaluación Inicial SG-SST | Sinergia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CDN (para desarrollo, luego podemos compilarlo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+            color: #e5e7eb;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .sinergia-glow {
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.35);
+        }
+
+        .sinergia-border {
+            border-image: linear-gradient(to right, #22c55e, #22d3ee) 1;
+        }
+
+        .tag-phva {
+            font-size: 0.70rem;
+            letter-spacing: 0.08em;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="border-b border-slate-800/70 bg-slate-950/60 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Logo Sinergia (ajusta la ruta según tu proyecto) -->
+                <img src="{% static 'img/logo-sinergia.png' %}" alt="Sinergia" class="h-10 w-auto">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.3em] text-emerald-400/80">
+                        Sinergia Consultoría SGI
+                    </p>
+                    <h1 class="text-lg md:text-xl font-semibold text-slate-50">
+                        Plantilla Evaluación Inicial SG-SST
+                    </h1>
+                    <p class="text-xs text-slate-400">
+                        Basado en estándares mínimos – Resolución 0312 actualizada
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/60 text-[0.65rem] uppercase tracking-[0.18em] text-emerald-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Módulo piloto activo
+                </span>
+                <span class="text-[0.68rem] text-slate-400">
+                    Vista de solo lectura – ítems base cargados desde Excel
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 py-6 space-y-5">
+            <!-- Resumen -->
+            <section class="grid md:grid-cols-3 gap-4">
+                <div class="col-span-2 sinergia-glow sinergia-border border bg-slate-900/60 rounded-2xl p-4">
+                    <h2 class="text-sm font-semibold text-slate-100 mb-2 flex items-center gap-2">
+                        <span class="w-1 h-5 rounded-full bg-emerald-400"></span>
+                        Resumen de plantilla
+                    </h2>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Esta tabla muestra los <span class="font-semibold text-emerald-300">{{ items|length }} ítems</span>
+                        base de la Evaluación Inicial SG-SST que acabamos de cargar desde
+                        <span class="font-mono text-emerald-200">estandares_minimos.xlsx</span>.
+                        <br>
+                        Más adelante, cada empresa cliente tomará esta plantilla como punto inicial para su
+                        autoevaluación y plan de acción automático.
+                    </p>
+                </div>
+
+                <div class="sinergia-border border bg-slate-900/60 rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <p class="tag-phva text-emerald-300/90 mb-1">
+                            MATRIZ BASE · SG-SST
+                        </p>
+                        <p class="text-xs text-slate-300">
+                            100% administrable · Sinergia podrá ampliar, actualizar o ajustar pesos desde Excel
+                            y volver a cargar la plantilla cuando cambie la normativa.
+                        </p>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between text-[0.7rem] text-slate-400">
+                        <span>Versión piloto · Backend OK</span>
+                        <span class="text-emerald-300 font-medium">Próximo: Evaluación por empresa + PDF</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabla de items -->
+            <section class="sinergia-border border bg-slate-950/70 rounded-2xl overflow-hidden">
+                <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800/80 bg-slate-900/70">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-sm font-semibold text-slate-100">
+                            Ítems de la plantilla
+                        </h3>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-[0.65rem] text-emerald-300 border border-emerald-400/40">
+                            {{ items|length }} registros
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[0.7rem] text-slate-400">
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-sky-400"></span> Ciclo PHVA
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Peso del ítem
+                        </span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-xs md:text-[0.75rem] text-left text-slate-200">
+                        <thead class="bg-slate-900/90 border-b border-slate-800/80 text-[0.7rem] uppercase tracking-[0.16em] text-slate-400">
+                            <tr>
+                                <th class="px-4 py-2 whitespace-nowrap">Ciclo</th>
+                                <th class="px-4 py-2 whitespace-nowrap">Componente</th>
+                                <th class="px-4 py-2 whitespace-nowrap">Numeral</th>
+                                <th class="px-4 py-2 w-[35%]">Requisito</th>
+                                <th class="px-4 py-2 whitespace-nowrap">Soporte normativo</th>
+                                <th class="px-4 py-2 text-right whitespace-nowrap">Peso</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/70">
+                            {% for item in items %}
+                                <tr class="hover:bg-slate-900/60 transition">
+                                    <td class="px-4 py-2 align-top">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-400/40 tag-phva text-sky-300">
+                                            {{ item.domain|default:"" }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-2 align-top">
+                                        <span class="text-[0.7rem] font-medium text-emerald-300">
+                                            {{ item.component }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-2 align-top font-mono text-[0.7rem] text-slate-300">
+                                        {{ item.numeral }}
+                                    </td>
+                                    <td class="px-4 py-2 align-top text-slate-200">
+                                        {{ item.requirement }}
+                                    </td>
+                                    <td class="px-4 py-2 align-top text-[0.7rem] text-slate-400">
+                                        {{ item.legal_basis|default:"—" }}
+                                    </td>
+                                    <td class="px-4 py-2 align-top text-right">
+                                        <span class="inline-flex items-center justify-end min-w-[3rem] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/50 text-[0.7rem] text-emerald-200 font-semibold">
+                                            {{ item.weight|floatformat:2 }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="px-4 py-6 text-center text-slate-400">
+                                        No hay ítems en la plantilla todavía. Verifica el archivo
+                                        <span class="font-mono text-emerald-300">estandares_minimos.xlsx</span>
+                                        y vuelve a ejecutar el script de carga.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

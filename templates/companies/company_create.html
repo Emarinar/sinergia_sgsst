@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card neon-card">
+    <h2 class="title-tech">➕ Crear Empresa</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="form-tech">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-tech-primary">Guardar Empresa</button>
+    </form>
+
+    <div class="mt-3">
+        <a href="{% url 'companies:list' %}" class="btn-tech-secondary">⬅ Volver</a>
+    </div>
+</div>
+{% endblock %}

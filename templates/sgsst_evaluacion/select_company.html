@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Seleccionar empresa{% endblock %}
+{% block page_title %}Evaluación Inicial – Seleccionar empresa{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-lg" style="background:#0F1A24; border-radius:18px;">
+        <div class="card-body text-white">
+            <h4 class="fw-bold mb-3">Selecciona la empresa a evaluar</h4>
+            <p class="text-muted mb-4">
+                Aquí iniciaremos la Evaluación Inicial SG-SST basada en la plantilla de Sinergia.
+                Se crearán los ítems automáticamente y luego podrás editar hallazgos y plan de acción.
+            </p>
+
+            {% if companies %}
+                <div class="row">
+                    {% for company in companies %}
+                        <div class="col-md-4 mb-3">
+                            <a href="{% url 'sgsst_evaluacion:create_initial_evaluation' company.id %}"
+                               class="card h-100"
+                               style="background:#14232F; border-radius:16px; text-decoration:none; color:inherit;">
+                                <div class="card-body">
+                                    <h5 class="fw-bold">{{ company.name }}</h5>
+                                    {% if company.nit %}
+                                        <p class="text-muted mb-1">NIT: {{ company.nit }}</p>
+                                    {% endif %}
+                                    {% if company.city %}
+                                        <p class="text-muted mb-0">{{ company.city }}</p>
+                                    {% endif %}
+                                    <span class="d-inline-flex align-items-center mt-2"
+                                          style="color:#00FFA3; font-weight:500;">
+                                        Iniciar evaluación
+                                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">
+                    No hay empresas registradas aún. Ve al módulo <strong>Empresas</strong> para crear la primera.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

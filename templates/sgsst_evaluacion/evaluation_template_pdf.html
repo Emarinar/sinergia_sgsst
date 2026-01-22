@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plantilla Evaluación Inicial SG-SST - Sinergia</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: "Helvetica", Arial, sans-serif;
+            font-size: 11px;
+            color: #111827;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #1f2933;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .header-logo {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .header-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .header-subtitle {
+            font-size: 10px;
+            color: #4b5563;
+        }
+
+        .meta {
+            font-size: 9px;
+            margin-bottom: 12px;
+            color: #4b5563;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+        }
+
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #0f172a;
+            color: #f9fafb;
+            font-size: 10px;
+            text-align: left;
+        }
+
+        td {
+            font-size: 9px;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+        }
+
+        .badge-pill {
+            border-radius: 9999px;
+        }
+
+        .badge-plantilla {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .footer {
+            margin-top: 10px;
+            font-size: 8px;
+            text-align: right;
+            color: #6b7280;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin: 0 0 4px 0;
+        }
+
+        h4 {
+            font-size: 11px;
+            margin: 8px 0 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <div class="header">
+        <img src="{% static 'img/sinergia_logo.png' %}"
+             class="header-logo"
+             alt="Sinergia Consultoría SGI">
+        <div>
+            <div class="header-title">
+                Plantilla Evaluación Inicial SG-SST
+            </div>
+            <div class="header-subtitle">
+                Sinergia Consultoría SGI · Estándares mínimos – Resolución 0312 (Actualizada)
+            </div>
+        </div>
+        <div style="margin-left:auto; text-align:right;">
+            <span class="badge badge-pill badge-plantilla">
+                Plantilla base Sinergia
+            </span><br>
+            <span style="font-size: 8px; color:#6b7280;">
+                Versión interna para uso en clientes
+            </span>
+        </div>
+    </div>
+
+    <!-- METADATOS -->
+    <div class="meta">
+        <strong>Total de ítems:</strong> {{ total_items }}<br>
+        <span>Documento generado automáticamente desde la matriz maestra de estándares mínimos.</span>
+    </div>
+
+    <!-- TABLA DE ÍTEMS -->
+    <h4>1. Ítems base de la Evaluación Inicial SG-SST</h4>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 11%;">Ciclo</th>
+                <th style="width: 16%;">Componente</th>
+                <th style="width: 9%;">Numeral</th>
+                <th style="width: 37%;">Requisito</th>
+                <th style="width: 17%;">Soporte normativo</th>
+                <th style="width: 10%;">Peso</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><strong>{{ item.domain }}</strong></td>
+                <td>{{ item.component }}</td>
+                <td><strong>{{ item.numeral }}</strong></td>
+                <td>{{ item.requirement }}</td>
+                <td>{{ item.legal_basis }}</td>
+                <td class="text-right">
+                    {{ item.weight|floatformat:-2 }}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center; font-style:italic;">
+                    No hay ítems cargados en la plantilla.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- NOTA FINAL -->
+    <div class="footer">
+        Plantilla de Evaluación Inicial SG-SST · Sinergia Consultoría SGI · Generado automáticamente.
+    </div>
+
+</body>
+</html>

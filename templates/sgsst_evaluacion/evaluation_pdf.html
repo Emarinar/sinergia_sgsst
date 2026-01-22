@@ -1,0 +1,316 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe Evaluación Inicial SG-SST – {{ evaluation.company.name }}</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 11px;
+            color: #0F172A;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #111827;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .logo {
+            height: 55px;
+        }
+        .title-block {
+            text-align: right;
+            font-size: 12px;
+        }
+        .title-block h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .title-block p {
+            margin: 2px 0;
+        }
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+        .meta-table th,
+        .meta-table td {
+            border: 1px solid #CBD5F5;
+            padding: 4px 6px;
+            font-size: 10px;
+        }
+        .meta-table th {
+            background: #E5E7EB;
+            text-align: left;
+        }
+
+        .summary-cards {
+            display: table;
+            width: 100%;
+            margin: 10px 0;
+        }
+        .summary-card {
+            display: table-cell;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #D1D5DB;
+            vertical-align: top;
+        }
+        .summary-card + .summary-card {
+            padding-left: 10px;
+        }
+        .summary-card h3 {
+            margin: 0 0 4px 0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .summary-main {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .summary-sub {
+            font-size: 10px;
+            color: #6B7280;
+        }
+
+        table.matrix {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            page-break-inside: auto;
+        }
+        table.matrix thead {
+            background: #111827;
+            color: #F9FAFB;
+        }
+        table.matrix th,
+        table.matrix td {
+            border: 1px solid #E5E7EB;
+            padding: 4px 5px;
+            font-size: 9px;
+        }
+        table.matrix th {
+            text-align: left;
+        }
+        table.matrix tbody tr:nth-child(even) {
+            background: #F9FAFB;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 8px;
+            font-weight: 600;
+        }
+        .badge-green {
+            background: #DCFCE7;
+            color: #166534;
+        }
+        .badge-yellow {
+            background: #FEF9C3;
+            color: #92400E;
+        }
+        .badge-red {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        .badge-gray {
+            background: #E5E7EB;
+            color: #374151;
+        }
+
+        .footer-text {
+            margin-top: 14px;
+            font-size: 9px;
+            color: #4B5563;
+        }
+
+        .signatures {
+            width: 100%;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .signatures td {
+            width: 33%;
+            padding: 0 10px;
+        }
+        .signature-line {
+            border-top: 1px solid #111827;
+            margin-top: 35px;
+            padding-top: 2px;
+            font-size: 9px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div>
+            <!-- Logo Sinergia (si tienes un PNG en static) -->
+            <img src="{% static 'img/logo_sinergia.png' %}" alt="Sinergia Consultoría SGI" class="logo">
+        </div>
+        <div class="title-block">
+            <h1>Evaluación Inicial del SG-SST</h1>
+            <p><strong>Sinergia Consultoría SGI S.A.S.</strong></p>
+            <p>Informe técnico de estándares mínimos – Resolución 0312 de 2019</p>
+        </div>
+    </header>
+
+    <!-- DATOS GENERALES -->
+    <table class="meta-table">
+        <tr>
+            <th>Empresa evaluada</th>
+            <td>{{ evaluation.company.name }}</td>
+            <th>NIT</th>
+            <td>{{ evaluation.company.nit }}</td>
+        </tr>
+        <tr>
+            <th>Ciudad</th>
+            <td>Medellín – Colombia</td>
+            <th>Fecha del informe</th>
+            <td>{{ evaluation.created_at|date:"d/m/Y" }}</td>
+        </tr>
+        <tr>
+            <th>N° de trabajadores</th>
+            <td>{{ evaluation.company.num_workers|default:"No registrado" }}</td>
+            <th>Clase de riesgo</th>
+            <td>{{ evaluation.company.risk_level|default:"No registrado" }}</td>
+        </tr>
+    </table>
+
+    <!-- RESUMEN NUMÉRICO -->
+    {% with total_peso=items|sum:"weight" total_obtenido=items|sum:"score_obtained" %}
+    {% if total_peso > 0 %}
+        {% with porcentaje=total_obtenido|divisibleby:total_peso %}
+        {% endwith %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <h3>Resultado global SG-SST</h3>
+            <div class="summary-main">
+                {{ porcentaje_cumplimiento|floatformat:1 }}%
+            </div>
+            <div class="summary-sub">
+                Nivel de cumplimiento frente a los estándares aplicables.
+            </div>
+        </div>
+        <div class="summary-card">
+            <h3>Estándares evaluados</h3>
+            <div class="summary-main">
+                {{ items|length }}
+            </div>
+            <div class="summary-sub">
+                Total de ítems aplicados según tamaño y riesgo de la empresa.
+            </div>
+        </div>
+        <div class="summary-card">
+            <h3>Responsable técnico</h3>
+            <div class="summary-main" style="font-size: 11px;">
+                Equipo Sinergia SG-SST
+            </div>
+            <div class="summary-sub">
+                Evaluación realizada bajo parámetros de la Resolución 0312 de 2019.
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA PRINCIPAL CON SEMÁFORO -->
+    <table class="matrix">
+        <thead>
+            <tr>
+                <th style="width: 10%;">Ciclo</th>
+                <th style="width: 16%;">Componente</th>
+                <th style="width: 7%;">Numeral</th>
+                <th style="width: 32%;">Requisito / Estándar</th>
+                <th style="width: 18%;">Soporte normativo</th>
+                <th style="width: 7%;">Peso</th>
+                <th style="width: 10%;">Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                {% if item.status == "CUMPLE" %}
+                    {% with badge_class="badge badge-green" label="Cumple" %}
+                {% elif item.status == "EN_PROCESO" %}
+                    {% with badge_class="badge badge-yellow" label="En proceso" %}
+                {% elif item.status == "NO_CUMPLE" %}
+                    {% with badge_class="badge badge-red" label="No cumple" %}
+                {% else %}
+                    {% with badge_class="badge badge-gray" label=item.status %}
+                {% endif %}
+                <tr>
+                    <td>{{ item.domain }}</td>
+                    <td>{{ item.component }}</td>
+                    <td><strong>{{ item.numeral }}</strong></td>
+                    <td>{{ item.requirement }}</td>
+                    <td>{{ item.legal_basis }}</td>
+                    <td style="text-align: center;">{{ item.weight }}</td>
+                    <td style="text-align: center;">
+                        <span class="{{ badge_class }}">{{ label }}</span>
+                    </td>
+                </tr>
+                {% endwith %}
+            {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        No se encontraron ítems para esta evaluación.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- TEXTO CORPORATIVO -->
+    <div class="footer-text">
+        <p>
+            Este informe ha sido elaborado por <strong>Sinergia Consultoría SGI S.A.S.</strong>,
+            con el objetivo de acompañar a la empresa en el cumplimiento de los Estándares Mínimos del
+            Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST),
+            conforme a lo establecido en la Resolución 0312 de 2019 y el Decreto 1072 de 2015.
+        </p>
+        <p>
+            Las recomendaciones derivadas de esta evaluación deberán integrarse al Plan Anual de Trabajo
+            del SG-SST, al Sistema de Gestión y a los procesos internos de la organización, priorizando
+            las acciones sobre los estándares en <strong>estado No cumple</strong> y <strong>En proceso</strong>.
+        </p>
+    </div>
+
+    <!-- FIRMAS -->
+    <table class="signatures">
+        <tr>
+            <td>
+                <div class="signature-line">
+                    Firma responsable SG-SST<br>
+                    Sinergia Consultoría SGI S.A.S.
+                </div>
+            </td>
+            <td>
+                <div class="signature-line">
+                    Representante legal<br>
+                    {{ evaluation.company.name }}
+                </div>
+            </td>
+            <td>
+                <div class="signature-line">
+                    Testigo / Líder de área<br>
+                    {{ evaluation.company.name }}
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

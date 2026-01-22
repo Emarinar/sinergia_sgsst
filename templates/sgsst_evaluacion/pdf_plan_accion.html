@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan de Acción SG-SST - {{ evaluation.company.name }}</title>
+    <style>
+        body {
+            font-family: "Helvetica", Arial, sans-serif;
+            font-size: 11px;
+            color: #111827;
+            margin: 0;
+            padding: 20px 30px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #0F172A;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .header-logo {
+            width: 90px;
+            margin-right: 16px;
+        }
+
+        .header-info h1 {
+            font-size: 18px;
+            margin: 0;
+            color: #0F172A;
+        }
+
+        .header-info p {
+            margin: 2px 0;
+            font-size: 11px;
+            color: #4B5563;
+        }
+
+        .label-chip {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 600;
+            background: #E5E7EB;
+            color: #111827;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            border: 1px solid #E5E7EB;
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #0F172A;
+            color: #F9FAFB;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 10px;
+        }
+
+        .status-chip {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+        .status-parcial {
+            background: #FEF9C3;
+            color: #854D0E;
+        }
+        .status-no {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .firmas {
+            margin-top: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .firma-block {
+            border-top: 1px solid #9CA3AF;
+            padding-top: 4px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .firma-nombre {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .firma-cargo {
+            color: #4B5563;
+        }
+
+        .titulo-seccion {
+            margin-top: 16px;
+            margin-bottom: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .texto-ayuda {
+            font-size: 10px;
+            color: #6B7280;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO SINERGIA -->
+    <div class="header">
+        <img src="{% static 'img/sinergia_logo.png' %}" alt="Sinergia Consultoría SGI" class="header-logo">
+        <div class="header-info">
+            <h1>Plan de Acción SG-SST</h1>
+            <p><strong>Empresa:</strong> {{ evaluation.company.name }}</p>
+            <p>
+                <strong>NIT:</strong> {{ evaluation.company.nit|default:"No registrado" }}
+                &nbsp;|&nbsp;
+                <strong>Fecha:</strong> {{ evaluation.created_at|date:"d/m/Y" }}
+            </p>
+            <p>
+                <span class="label-chip">
+                    Ítems con estado PARCIAL / NO CUMPLE
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion">Acciones de mejora propuestas</h2>
+    <p class="texto-ayuda">
+        Este plan de acción se enfoca en los estándares mínimos del SG-SST que no cumplen totalmente,
+        con el fin de priorizar actividades, responsables y plazos de implementación.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Ciclo / Componente</th>
+                <th>Numeral</th>
+                <th>Requisito</th>
+                <th>Estado</th>
+                <th>Acción de mejora</th>
+                <th>Responsable</th>
+                <th>Plazo</th>
+                <th>Recursos / Observaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                    <strong>{{ item.domain }}</strong><br>
+                    {{ item.component }}
+                </td>
+                <td>{{ item.numeral }}</td>
+                <td>{{ item.requirement }}</td>
+                <td>
+                    {% if item.status == "PARCIAL" %}
+                        <span class="status-chip status-parcial">PARCIAL</span>
+                    {% elif item.status == "NO_CUMPLE" %}
+                        <span class="status-chip status-no">NO CUMPLE</span>
+                    {% else %}
+                        {{ item.status }}
+                    {% endif %}
+                </td>
+                <td>{{ item.action|default:"(Definir acción específica)" }}</td>
+                <td>{{ item.responsible|default:"(Asignar responsable)" }}</td>
+                <td>
+                    {% if item.due_date %}
+                        {{ item.due_date|date:"d/m/Y" }}
+                    {% else %}
+                        (Definir fecha)
+                    {% endif %}
+                </td>
+                <td>{{ item.evidence|default:"" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" style="text-align:center; padding:12px;">
+                    No se encontraron ítems con estado PARCIAL o NO CUMPLE para este plan de acción.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- FIRMAS -->
+    <div class="firmas">
+        <div class="firma-block">
+            <div class="firma-nombre">
+                {{ evaluation.company.representante_legal|default:"________________________________" }}
+            </div>
+            <div class="firma-cargo">
+                Representante Legal<br>
+                {{ evaluation.company.name }}
+            </div>
+        </div>
+        <div class="firma-block">
+            <div class="firma-nombre">
+                __________________________________
+            </div>
+            <div class="firma-cargo">
+                Asesor(a) SG-SST<br>
+                Sinergia Consultoría SGI
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block menu_dashboard_active %}sidebar-item-active{% endblock %}
+{% block page_title %}Panel principal SG-SST{% endblock %}
+
+{% block content %}
+<div class="grid-dashboard">
+    <section class="hero-card">
+        <div class="hero-text">
+            <h2>Bienvenida a Sinergia SG-SST</h2>
+            <p>
+                Administra tus sistemas de gestión de Seguridad y Salud en el Trabajo
+                desde una plataforma moderna, centralizada y diseñada para cumplir
+                con la normatividad vigente en Colombia.
+            </p>
+            <div class="hero-badges">
+                <span class="badge badge-green">Tech · Futurista</span>
+                <span class="badge badge-outline">Multiempresa</span>
+                <span class="badge badge-outline">Cumplimiento normativo</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="orb orb-lg"></div>
+            <div class="orb orb-sm"></div>
+            <div class="hero-graph">
+                <div class="graph-bar graph-bar-1"></div>
+                <div class="graph-bar graph-bar-2"></div>
+                <div class="graph-bar graph-bar-3"></div>
+                <div class="graph-bar graph-bar-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="modules-grid">
+        {% for module in modules %}
+            <article class="module-card">
+                <div class="module-icon">
+                    <i class="fa-solid {{ module.icon }}"></i>
+                </div>
+                <h3>{{ module.name }}</h3>
+                <p>{{ module.description }}</p>
+                <a href="{{ module.url }}" class="module-link">
+                    Abrir módulo <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
